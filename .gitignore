@@ -1,0 +1,15 @@
+/data/source/*
+!/data/source/.gitkeep
+/data/staging/
+/data/outputs/
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+/.ipynb_checkpoints/
+*.bak
+*.trn
+*.mdf
+*.ldf
+.env
+
