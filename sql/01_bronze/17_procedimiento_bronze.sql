@@ -30,7 +30,7 @@ BEGIN
         (3, N'customers_raw', N'olist_customers_dataset.csv', '0x0a'),
         (4, N'products_raw', N'olist_products_dataset.csv', '0x0a'),
         (5, N'sellers_raw', N'olist_sellers_dataset.csv', '0x0a'),
-        (6, N'product_category_translation_raw', N'product_category_name_translation.csv', '0x0d0a');
+        (6, N'product_category_translation_raw', N'product_category_name_translation.csv', '0x0a');
 
     DECLARE @i INT = 1, @tabla SYSNAME, @archivo NVARCHAR(200),
             @terminador VARCHAR(10), @sql NVARCHAR(MAX), @json NVARCHAR(MAX);
