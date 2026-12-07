@@ -10,11 +10,11 @@ SELECT
     COUNT_BIG(*) AS total_orders,
 
     SUM(CASE
-        WHEN st.order_status = N'delivered' AND f.delivered_date_key IS NOT NULL THEN 1 ELSE 0
+        WHEN st.order_status = N'delivered' THEN 1 ELSE 0
     END) AS delivered_orders,
 
     SUM(CASE
-        WHEN f.delivered_date_key IS NULL THEN 1 ELSE 0
+        WHEN st.order_status <> N'delivered' THEN 1 ELSE 0
     END) AS not_delivered_orders,
 
     SUM(CASE
@@ -32,9 +32,10 @@ SELECT
         AS DECIMAL(6,2)
     ) AS late_percentage,
 
-    SUM(f.order_item_count) AS items_sold,
-    SUM(f.merchandise_amount) AS sales_amount,
-    SUM(f.freight_amount) AS freight_amount
+    -- Los pedidos se cuentan por estado; las ventas solo incluyen entregados.
+    SUM(CASE WHEN st.order_status = N'delivered' THEN f.order_item_count ELSE 0 END) AS items_sold,
+    SUM(CASE WHEN st.order_status = N'delivered' THEN f.merchandise_amount ELSE 0 END) AS sales_amount,
+    SUM(CASE WHEN st.order_status = N'delivered' THEN f.freight_amount ELSE 0 END) AS freight_amount
 FROM gold.fact_orders AS f
 INNER JOIN gold.dim_date AS d
     ON d.date_key = f.purchase_date_key

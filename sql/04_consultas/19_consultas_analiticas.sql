@@ -8,16 +8,27 @@ GROUP BY ROLLUP(d.calendar_year,d.calendar_month)
 ORDER BY GROUPING(d.calendar_year),d.calendar_year,GROUPING(d.calendar_month),d.calendar_month;
 GO
 -- C2 D1: evolución mensual de pedidos con artículos.
+-- Un mes sin registros queda como NULL: no se ha confirmado cobertura completa.
 SELECT calendar_year, calendar_month, pedidos, anterior, pedidos-anterior AS variacion
 FROM (
     SELECT calendar_year,calendar_month,pedidos,
            LAG(pedidos) OVER (ORDER BY calendar_year,calendar_month) AS anterior
     FROM (
-        SELECT d.calendar_year,d.calendar_month,COUNT(DISTINCT f.order_id) AS pedidos
-        FROM gold.fact_order_items f JOIN gold.dim_date d ON d.date_key=f.purchase_date_key
+        SELECT d.calendar_year,d.calendar_month,
+               NULLIF(COUNT(DISTINCT f.order_id),0) AS pedidos
+        FROM gold.dim_date d
+        CROSS JOIN (
+            SELECT MIN(fecha.full_date) AS fecha_inicio,
+                   MAX(fecha.full_date) AS fecha_fin
+            FROM gold.fact_order_items lineas
+            JOIN gold.dim_date fecha ON fecha.date_key=lineas.purchase_date_key
+        ) limites
+        LEFT JOIN gold.fact_order_items f ON f.purchase_date_key=d.date_key
+        WHERE d.full_date BETWEEN limites.fecha_inicio AND limites.fecha_fin
         GROUP BY d.calendar_year,d.calendar_month
     ) m
-) t ORDER BY calendar_year,calendar_month;
+) t ORDER BY calendar_year,calendar_month
+OPTION (MAXDOP 1);
 GO
 -- C3 D2: categorías más vendidas por región del comprador.
 SELECT region_name, categoria, ventas, posicion FROM (
