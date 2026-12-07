@@ -1,5 +1,17 @@
 /data/source/*
 !/data/source/.gitkeep
+/data/raw/*
+!/data/raw/.gitkeep
+!/data/raw/archive.zip
+!/data/raw/ibge_states.json
+!/data/raw/olist_orders_dataset.csv
+!/data/raw/olist_order_items_dataset.csv
+!/data/raw/olist_customers_dataset.csv
+!/data/raw/olist_products_dataset.csv
+!/data/raw/olist_sellers_dataset.csv
+!/data/raw/product_category_name_translation.csv
+/data/processed/*
+!/data/processed/.gitkeep
 /data/staging/
 /data/outputs/
 /.venv/
