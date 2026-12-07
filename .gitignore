@@ -1,5 +1,11 @@
 /data/source/*
 !/data/source/.gitkeep
+/data/raw/*
+!/data/raw/.gitkeep
+!/data/raw/archive.zip
+!/data/raw/ibge_states.json
+/data/processed/*
+!/data/processed/.gitkeep
 /data/staging/
 /data/outputs/
 /.venv/

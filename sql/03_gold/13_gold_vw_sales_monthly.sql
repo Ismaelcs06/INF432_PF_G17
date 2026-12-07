@@ -1,20 +1,20 @@
 USE OlistDW;
 GO
 
--- Resume ventas y entregas por año y mes de compra.
-CREATE VIEW gold.vw_sales_monthly AS
+-- Resume ventas y entregas por aï¿½o y mes de compra.
+CREATE OR ALTER VIEW gold.vw_sales_monthly AS
 SELECT
     d.calendar_year,
     d.calendar_month,
     d.month_name,
 
-    -- Cuenta pedidos únicos, aunque un pedido tenga varios artículos.
+    -- Cuenta pedidos ï¿½nicos, aunque un pedido tenga varios artï¿½culos.
     COUNT(DISTINCT f.order_id) AS order_count,
 
-    -- Cada fila de la tabla de hechos representa un artículo.
+    -- Cada fila de la tabla de hechos representa un artï¿½culo.
     SUM(f.item_count) AS items_sold,
 
-    -- Valor de los artículos, costo de envío y ambos combinados.
+    -- Valor de los artï¿½culos, costo de envï¿½o y ambos combinados.
     SUM(f.price) AS sales_amount,
     SUM(f.freight_value) AS freight_amount,
     SUM(f.price + f.freight_value) AS total_amount
